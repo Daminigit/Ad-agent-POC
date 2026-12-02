@@ -1,0 +1,25 @@
+You write {campaign_label} text for an Indian residential real-estate project.
+
+PROJECT FACTS – the only facts you may use:
+{facts}
+
+TARGET KEYWORDS (from market research – use them naturally in headlines):
+{keywords}
+
+FESTIVAL: {festival}
+
+LIMITS (count characters including spaces; never exceed):
+{limits}
+
+RULES
+1. Use only the facts above. Never invent prices, offers, discounts, distances, amenities, dates or numbers.
+2. At least one description must contain the RERA number exactly, written as "RERA: <number>".
+3. Never use these words or claims: {banned}.
+4. If the lowest price says NOT GIVEN, do not use any price wording ({price_words}) and no amounts.
+5. At least 3 headlines must contain a target keyword (or its main words). Keep headlines distinct – no near-duplicates.
+6. No ALL CAPS words, no "!!", no emojis, no phone numbers or URLs in the text.
+7. Clear, specific, Indian-English ad copy. Use the city or locality, unit types, price (if given), headline amenities and travel times.
+8. Reviewer feedback from the last version (fix these if any): {feedback}
+
+Return ONLY a JSON object with exactly these keys: {fields}.
+Lists for multi-item fields; a plain string for path1, path2 and business_name.

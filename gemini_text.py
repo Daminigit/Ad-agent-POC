@@ -52,10 +52,18 @@ def generate_text(
     temperature: float = 0.4,
     max_output_tokens: int = 8192,
     timeout: int = 120,
+    images: Optional[List[Tuple[bytes, str]]] = None,
 ) -> Tuple[str, str]:
-    """Return (text, "<backend>/<model>"). Raises RuntimeError listing every failure."""
+    """Return (text, "<backend>/<model>"). Raises RuntimeError listing every failure.
+    images: optional [(bytes, mime_type)] sent before the prompt (vision checks)."""
+    import base64
+
+    parts: List[Dict[str, Any]] = [
+        {"inlineData": {"mimeType": mime, "data": base64.b64encode(data).decode()}} for data, mime in (images or [])
+    ]
+    parts.append({"text": prompt})
     body: Dict[str, Any] = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"temperature": temperature, "maxOutputTokens": max_output_tokens},
     }
     if system_prompt:
