@@ -257,6 +257,28 @@ class VeoClient:
             return output_dest
         return mock_clip
 
+    def generate_scene_clip(
+        self,
+        scene: Any,
+        output_path: Optional[Path] = None,
+        aspect: str = "16:9",
+        resolution: str = "720p",
+        with_audio: bool = False,
+        focus: str = "center",
+    ) -> Path:
+        """Convenience method to generate a clip directly from a PlannedScene."""
+        dur = getattr(scene, "veo_duration", 0) or int(getattr(scene, "duration_seconds", 4))
+        return self.generate_clip(
+            prompt=getattr(scene, "prompt", ""),
+            duration=dur,
+            aspect=aspect,
+            resolution=resolution,
+            image_path=getattr(scene, "render_path", None),
+            output_dest=output_path,
+            with_audio=with_audio,
+            focus=focus,
+        )
+
     def _call_veo_api(
         self,
         prompt: str,

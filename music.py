@@ -39,6 +39,11 @@ def build_music_track(
     Fades in 1 second, fades out 2 seconds.
     Supports music_track="sitar", "piano", or custom path.
     """
+    if isinstance(duration, str) and (isinstance(festival, (int, float)) or str(festival).isdigit()):
+        duration, festival = int(festival), str(duration)
+    duration = int(duration)
+    festival = str(festival)
+
     clean_tag = (music_track or festival).replace("/", "_").lower()
     out_file = output_path or Path(f"./cache/music_{duration}s_{clean_tag}.mp3")
     out_file.parent.mkdir(parents=True, exist_ok=True)

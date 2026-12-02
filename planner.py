@@ -112,6 +112,10 @@ class PlannedScene:
     def source_render(self) -> Optional[str]:
         return Path(self.render_path).name if self.render_path else None
 
+    @property
+    def title(self) -> str:
+        return self.name
+
 
 @dataclass
 class AdPlan:

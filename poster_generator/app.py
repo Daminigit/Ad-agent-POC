@@ -111,19 +111,34 @@ st.markdown("""
 # ─────────────────────────────────────────────
 
 with st.sidebar:
-    st.markdown("### ⚙️ Poster Engine")
-    api_key_input = st.text_input(
-        "Google Gemini API Key",
-        value=os.getenv("GEMINI_API_KEY", ""),
-        type="password",
-        help="Reads from GEMINI_API_KEY in .env automatically.",
-    )
-    if api_key_input:
-        os.environ["GEMINI_API_KEY"] = api_key_input.strip()
+    st.markdown("### ⚙️ Engine Status")
+    backend_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+    has_api_key = bool(backend_key and not backend_key.startswith("your_"))
+
+    if has_api_key:
+        st.markdown(
+            """
+            <div style="background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px;">
+                <span style="color: #22c55e; font-weight: 600; font-size: 14px;">🟢 Gemini AI Connected</span>
+                <div style="font-size: 11px; color: #a1a1aa; margin-top: 4px;">Loaded securely from backend .env</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            """
+            <div style="background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.4); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px;">
+                <span style="color: #eab308; font-weight: 600; font-size: 14px;">⚪ Demo / Simulation Mode</span>
+                <div style="font-size: 11px; color: #a1a1aa; margin-top: 4px;">No API key in .env (₹0 cost local previews)</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     enable_simulation = st.checkbox(
         "Simulation Mode (--dry-run)",
-        value=(not bool(api_key_input)),
+        value=(not has_api_key),
         help="Preview layout, prompts, and Pillow typography without calling paid image models.",
     )
 

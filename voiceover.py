@@ -81,11 +81,14 @@ def _phonetic_clean_for_speech(text: str) -> str:
 
 
 def generate_indian_voiceover(
-    script_text: str,
-    output_path: Path,
+    script_text: str = "",
+    output_path: Optional[Path] = None,
     api_key: Optional[str] = None,
     voice_name: str = "en-IN-NeerjaNeural",
     max_seconds: Optional[float] = None,
+    text: Optional[str] = None,
+    preferred_engine: Optional[str] = None,
+    **kwargs,
 ) -> Path:
     """
     Generate an Indian-English voiceover from the approved script text.
@@ -94,6 +97,12 @@ def generate_indian_voiceover(
     max_seconds: the time available before the end card. Leading/trailing silence is trimmed and,
     if the voice is still too long, it is sped up slightly (at most 15%) so it ends in time.
     """
+    if text and not script_text:
+        script_text = text
+
+    if output_path is None:
+        output_path = Path("cache/voiceover.mp3")
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temp_raw = output_path.parent / f"raw_voice_{output_path.stem}.mp3"
     spoken_text = _phonetic_clean_for_speech(script_text)
